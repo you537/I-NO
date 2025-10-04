@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚨 تم اختراقك 🚨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: black;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      color: red;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      animation: flashBg 0.6s infinite alternate;
+    }
+    h1 {
+      font-size: 4rem;
+      text-shadow: 0 0 40px red, 0 0 80px darkred;
+      animation: flicker 1s infinite, shake 0.3s infinite;
+    }
+    p {
+      font-size: 1.5rem;
+      color: white;
+      text-shadow: 0 0 20px red;
+      margin-top: 20px;
+      animation: flickerText 2s infinite;
+    }
+    @keyframes flashBg {
+      from { background-color: black; }
+      to { background-color: darkred; }
+    }
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+      }
+      20%, 24%, 55% {
+        opacity: 0.3;
+      }
+    }
+    @keyframes shake {
+      0% { transform: translate(1px, 1px) rotate(0deg); }
+      10% { transform: translate(-1px, -2px) rotate(-1deg); }
+      20% { transform: translate(-3px, 0px) rotate(1deg); }
+      30% { transform: translate(3px, 2px) rotate(0deg); }
+      40% { transform: translate(1px, -1px) rotate(1deg); }
+      50% { transform: translate(-1px, 2px) rotate(-1deg); }
+      60% { transform: translate(-3px, 1px) rotate(0deg); }
+      70% { transform: translate(3px, 1px) rotate(-1deg); }
+      80% { transform: translate(-1px, -1px) rotate(1deg); }
+      90% { transform: translate(1px, 2px) rotate(0deg); }
+      100% { transform: translate(1px, -2px) rotate(-1deg); }
+    }
+    @keyframes flickerText {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💀WHO am I💀</h1>
+  <p>🚨تم اختراقك بنجاح🚨</p>
+  <br>
+  <br>
+  <P>تم فتح الكاميرا</P>
+  <p>تم الوصول الي الصور</p>
+  <p>تم فتح الواتساب</p>
+  <p>تم اختراق البريدالالكتروني</p>
+  <br><br>
+  <p>باختصار انتي علي الهواء مباشره</p>
+
+  <script>
+    // تأثير وهمي: "تحميل" حذف الملفات
+    const msgs = [
+      "جارٍ حذف مجلد النظام...",
+      "جارٍ تعطيل الحماية...",
+      "تحميل أدوات التحكم...",
+      "تم تعطيل الشبكة...",
+      "نقل الملفات إلى الخادم...",
+      "تم فتح الكاميرا",
+      "تم الوصول الي الصور",
+      "",
+      "تم السيطرة على النظام ✅"
+    ];
+    let index = 0;
+    const p2 = document.querySelectorAll("p")[1];
+    setInterval(() => {
+      p2.textContent = msgs[index % msgs.length];
+      index++;
+    }, 2000);
+  </script>
+</body>
+</html>
